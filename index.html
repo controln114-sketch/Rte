@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111312">
+  <meta name="description" content="Atelier — интерактивная 3D-примерка стрижек. Сравните силуэты, цвета волос и свет.">
+  <title>Atelier — студия стрижек и 3D-примерки</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-C1eVNCTK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CGmo0O9l.css">
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 24 24"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6m0-15.6L4.2 19.8"/></symbol>
+    <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8.5-4.9-8.5-10.1a4.5 4.5 0 0 1 8.5-2.1 4.5 4.5 0 0 1 8.5 2.1C20.5 15.1 12 20 12 20Z"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="8" ry="3" transform="rotate(-35 12 12)"/><circle cx="18" cy="6" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-front" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 16v-2m4 2v-5m4 5V8"/></symbol>
+    <symbol id="i-side" viewBox="0 0 24 24"><path d="m3 7 11-3 7 3v10l-7 3-11-3V7Zm11-3v16m7-13-7 3-11-3"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8m-8 4h8m-8 4h8"/></symbol>
+    <symbol id="i-top" viewBox="0 0 24 24"><path d="m3 12 9-8 9 8-9 8-9-8Zm4 0h10m-5-4v8"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 5v5h-5m5-.5a8 8 0 1 0-.8 7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="i-oval" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6.5" ry="9"/></symbol>
+    <symbol id="i-round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/></symbol>
+    <symbol id="i-square" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/></symbol>
+    <symbol id="i-long" viewBox="0 0 24 24"><rect x="6" y="2.75" width="12" height="18.5" rx="3.5"/></symbol>
+    <symbol id="i-triangle" viewBox="0 0 24 24"><path d="M5 5h14c1.1 0 1.65 1.1 1.1 2.1l-6.9 13c-.55.95-1.85.95-2.4 0L3.9 7.1C3.35 6.1 3.9 5 5 5Z"/></symbol>
+    <symbol id="i-diamond" viewBox="0 0 24 24"><path d="m10.5 3.8-6 7a2 2 0 0 0 0 2.4l6 7a2 2 0 0 0 3 0l6-7a2 2 0 0 0 0-2.4l-6-7a2 2 0 0 0-3 0Z"/></symbol>
+    <symbol id="i-straight" viewBox="0 0 24 24"><path d="M7 3v18m5-18v18m5-18v18"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M6 3c-5 5 5 6 0 11-2 2-1 5 0 7m6-18c-5 5 5 6 0 11-2 2-1 5 0 7m6-18c-5 5 5 6 0 11-2 2-1 5 0 7"/></symbol>
+    <symbol id="i-curl" viewBox="0 0 24 24"><path d="M12 3c-4-1-8 2-7 6s7 5 9 2c1-3-3-4-5-1-3 4 1 11 6 11 3 0 5-2 5-4s-2-4-4-3"/></symbol>
+    <symbol id="i-dense" viewBox="0 0 24 24"><path d="M4 20c0-7 3-10 3-16m1 16c0-6 2-10 2-16m2 16V4m4 16c0-6-2-10-2-16m6 16c0-7-3-10-3-16"/></symbol>
+    <symbol id="i-fine" viewBox="0 0 24 24"><path d="M8 20c0-6 2-10 2-16m6 16c0-6-2-10-2-16"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header frame" id="top">
+    <a class="brand" href="#top" aria-label="Atelier, на главную">
+      <svg class="icon brand-mark" aria-hidden="true"><use href="#i-mark"/></svg>
+      <span>ATELIER<small>СТУДИЯ СТРИЖЕК</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+      <a href="#tryon">Примерочная</a><a href="#catalog">Каталог</a><a href="#about">О студии</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button favorite-link" id="favoritesNav" type="button" aria-label="Избранное, 0 стрижек">
+        <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span id="favoriteCount">0</span>
+      </button>
+      <button class="button button-outline header-book" data-book type="button">Записаться <svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></button>
+      <button class="icon-button menu-button" id="menuToggle" aria-label="Меню" aria-expanded="false" aria-controls="mainNav" type="button"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="frame studio" id="tryon" aria-labelledby="studioTitle">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="signal" aria-hidden="true"></span> ВИРТУАЛЬНАЯ ПРИМЕРОЧНАЯ</p>
+          <h1 id="studioTitle">Добро пожаловать<br>в <em>Atelier.</em></h1>
+          <p class="hero-lead">Примерьте стрижку в 3D. Поворачивайте модель и меняйте свет и цвет волос, чтобы рассмотреть детали.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#catalog">Выбрать стрижку <svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
+          </div>
+          <dl class="hero-facts">
+            <div><dd id="totalStyles">26</dd><dt>стрижек в 3D</dt></div>
+            <div><dd>360°</dd><dt>обзор формы</dt></div>
+            <div><dd>3</dd><dt>режима света</dt></div>
+          </dl>
+        </div>
+
+        <div class="viewer" id="viewer" data-light="studio">
+          <div class="viewer-header">
+            <span class="viewer-live"><span class="signal" aria-hidden="true"></span> <span id="viewerMode">3D-ПРИМЕРОЧНАЯ</span></span>
+            <span id="modelLabel">ЖЕНСКАЯ МОДЕЛЬ</span>
+          </div>
+          <div class="viewer-stage" id="viewerStage">
+            <div class="grid-texture" aria-hidden="true"></div>
+            <div class="viewer-reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <img class="viewer-fallback" id="viewerFallback" src="./assets/haircuts/butterfly.webp" alt="" width="420" height="420" fetchpriority="high">
+            <div class="viewer-canvas-host" id="viewerCanvas"></div>
+            <div class="viewer-view-controls" role="group" aria-label="Ракурс">
+              <button class="icon-button" data-scene data-camera="front" type="button" aria-label="Вид спереди" title="Вид спереди"><svg class="icon" aria-hidden="true"><use href="#i-front"/></svg></button>
+              <button class="icon-button" data-scene data-camera="side" type="button" aria-label="Вид сбоку" title="Вид сбоку"><svg class="icon" aria-hidden="true"><use href="#i-side"/></svg></button>
+              <button class="icon-button" data-scene data-camera="back" type="button" aria-label="Вид сзади" title="Вид сзади"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+              <button class="icon-button" data-scene data-camera="top" type="button" aria-label="Вид сверху" title="Вид сверху"><svg class="icon" aria-hidden="true"><use href="#i-top"/></svg></button>
+            </div>
+            <div class="viewer-zoom-controls" role="group" aria-label="Масштаб">
+              <button class="icon-button" data-scene id="zoomIn" type="button" aria-label="Приблизить" title="Приблизить"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              <button class="icon-button" data-scene id="zoomOut" type="button" aria-label="Отдалить" title="Отдалить"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <button class="icon-button" data-scene id="resetView" type="button" aria-label="Сбросить ракурс" title="Сбросить ракурс"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+            </div>
+            <p class="viewer-error" id="viewerError" role="status" hidden></p>
+          </div>
+          <div class="viewer-footer">
+            <span class="viewer-instruction"><svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg><span id="viewerHint">Перетащите, чтобы повернуть</span></span>
+            <button type="button" class="view-toggle" data-scene id="autoRotate" aria-pressed="false">Автовращение <span class="switch" aria-hidden="true"></span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-panel">
+        <div class="style-summary">
+          <p class="eyebrow">ВЫБРАННАЯ СТРИЖКА</p>
+          <div class="style-switch">
+            <label class="sr-only" for="stylePicker">Выбранная стрижка</label>
+            <select id="stylePicker"></select>
+          </div>
+          <p id="selectedStyleDescription" class="style-description"></p>
+          <div class="style-meta"><span id="selectedStylePrice"></span><span id="selectedStyleTime"></span><button class="text-button" id="bookSelected" type="button">Записаться <svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></button></div>
+        </div>
+        <div class="panel-control">
+          <p class="eyebrow" id="colorLabel">ЦВЕТ ВОЛОС</p>
+          <div class="color-swatches" role="group" aria-labelledby="colorLabel">
+            <button type="button" data-scene class="swatch" data-color="#543923" data-name="Каштановый" style="--swatch:#694c34" aria-label="Каштановый" aria-pressed="true"></button>
+            <button type="button" data-scene class="swatch" data-color="#2a211c" data-name="Эспрессо" style="--swatch:#342923" aria-label="Эспрессо" aria-pressed="false"></button>
+            <button type="button" data-scene class="swatch" data-color="#a47742" data-name="Медовый блонд" style="--swatch:#a77c49" aria-label="Медовый блонд" aria-pressed="false"></button>
+            <button type="button" data-scene class="swatch" data-color="#c5b194" data-name="Песочный блонд" style="--swatch:#c5b194" aria-label="Песочный блонд" aria-pressed="false"></button>
+            <button type="button" data-scene class="swatch" data-color="#a05132" data-name="Медный" style="--swatch:#ab6042" aria-label="Медный" aria-pressed="false"></button>
+          </div>
+          <span class="control-caption" id="colorName">Каштановый</span>
+        </div>
+        <div class="panel-control">
+          <p class="eyebrow" id="lightLabel">ОСВЕЩЕНИЕ</p>
+          <div class="light-options" role="group" aria-labelledby="lightLabel">
+            <button type="button" data-scene data-light-mode="studio" aria-pressed="true">Студия</button><button type="button" data-scene data-light-mode="day" aria-pressed="false">Дневной</button><button type="button" data-scene data-light-mode="night" aria-pressed="false">Вечерний</button>
+          </div>
+          <button type="button" class="view-toggle light-toggle" data-scene id="movingLight" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg> Движение света <span class="switch" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame catalog" id="catalog" aria-labelledby="catalogTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="signal" aria-hidden="true"></span> КАТАЛОГ</p><h2 id="catalogTitle">Найдите свой <em>силуэт.</em></h2></div>
+        <p>Откройте любую стрижку в примерочной, чтобы рассмотреть её на манекене.</p>
+      </div>
+      <div class="catalog-toolbar">
+        <div class="gender-tabs" role="group" aria-label="Коллекция стрижек">
+          <button type="button" class="gender-tab" data-gender="female" aria-pressed="true">Женские <span>12</span></button>
+          <button type="button" class="gender-tab" data-gender="male" aria-pressed="false">Мужские <span>14</span></button>
+        </div>
+        <button class="filter-button" id="showFavorites" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg> Избранное</button>
+      </div>
+      <div class="catalog-filters">
+        <fieldset class="filter-panel" id="faceFilter"><legend>Форма лица</legend></fieldset>
+        <fieldset class="filter-panel" id="hairFilter"><legend>Тип волос</legend></fieldset>
+      </div>
+      <p class="catalog-status" id="catalogCount" role="status"></p>
+      <div class="style-grid" id="styleGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>По выбранным параметрам стрижек нет.</div>
+    </section>
+
+    <section class="frame about" id="about" aria-labelledby="aboutTitle">
+      <div>
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> О СТУДИИ</p>
+        <h2 id="aboutTitle">Форма начинается<br>с <em>консультации.</em></h2>
+      </div>
+      <div class="about-copy">
+        <p>В примерочной можно изучить силуэт и выбрать референс для встречи. На консультации мастер уточнит длину и форму с учётом структуры ваших волос и привычек укладки.</p>
+        <button class="button button-outline" data-book type="button">Записаться в Atelier <svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="frame footer">
+    <a class="brand" href="#top"><svg class="icon brand-mark" aria-hidden="true"><use href="#i-mark"/></svg><span>ATELIER<small>СТУДИЯ СТРИЖЕК</small></span></a>
+    <span>© 2026 Atelier</span>
+    <a class="text-button" href="#top">Наверх <svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
+  </footer>
+
+  <dialog class="booking-modal" id="bookingModal" aria-labelledby="bookingTitle">
+    <button class="icon-button modal-close" type="button" data-close-modal aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <p class="eyebrow">ЗАПИСЬ В ATELIER</p>
+    <h2 id="bookingTitle">Выберите <em>время.</em></h2>
+    <form id="bookingForm">
+      <div class="form-row">
+        <label>Ваше имя<input name="name" autocomplete="name" required></label>
+        <label>Телефон<input name="phone" autocomplete="tel" type="tel" required></label>
+      </div>
+      <label>Стрижка<input id="bookingStyle" name="style"></label>
+      <label>Мастер<select name="master"><option>Любой мастер</option><option>Мастер 01</option><option>Мастер 02</option><option>Мастер 03</option></select></label>
+      <div class="form-row">
+        <label>Дата<input name="date" type="date" required></label>
+        <label>Время<select name="time"><option>10:00</option><option>11:30</option><option>13:00</option><option>14:30</option><option>16:00</option><option>17:30</option><option>19:00</option></select></label>
+      </div>
+      <button class="button button-primary" type="submit">Сохранить заявку <svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></button>
+      <p class="form-note">Демонстрационная запись сохраняется в этом браузере.</p>
+    </form>
+    <div id="bookingSuccess" hidden>
+      <p role="status">Заявка сохранена в браузере.</p>
+      <button class="button button-outline" type="button" data-close-modal>Вернуться на сайт</button>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <div class="page-scrollbar" id="pageScrollbar" role="scrollbar" aria-label="Прокрутка страницы" aria-controls="main" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" hidden>
+    <div class="page-scroll-thumb" aria-hidden="true"></div>
+  </div>
+
+</body>
+</html>
